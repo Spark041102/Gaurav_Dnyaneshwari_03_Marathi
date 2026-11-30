@@ -1,0 +1,442 @@
+﻿/* ==========================================================================
+   Theme 4: Royal Rajasthani Heritage & Udaipur Palace Jharokha
+   ========================================================================== */
+
+:root {
+  --maroon: #6B1228;
+  --teal: #2D5A3D;
+  --gold: #C49A45;
+  --sandstone: #FBF4E6;
+}
+
+body.sandstone-body { background: var(--sandstone); }
+
+/* Persistent 4-Sided Carved Marble Jharokha Architectural Frame (Slim & Spacious) */
+.jharokha-window-frame {
+  position: fixed;
+  inset: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+}
+
+.jharokha-top-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  z-index: 2;
+}
+
+.pillars-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 16px, transparent 16px, transparent calc(100% - 16px), #000 calc(100% - 16px), #000 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 16px, transparent 16px, transparent calc(100% - 16px), #000 calc(100% - 16px), #000 100%);
+}
+
+.jali-bottom-img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  z-index: 2;
+}
+
+/* Three-Layer Twilight-to-Dawn Palace Gate (4.2s Cinematic Transition) */
+.palace-gate {
+  padding: 20px;
+  justify-content: space-between;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gate-sky-night {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 28%, #1E2E60 0%, #141B38 72%);
+  transition: opacity 2.0s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+}
+.gate-sky-night::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 18% 16%, rgba(255, 248, 220, 0.9), transparent),
+    radial-gradient(1px 1px at 34% 24%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 52% 14%, rgba(247, 212, 122, 0.95), transparent),
+    radial-gradient(1px 1px at 68% 22%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.5px 1.5px at 82% 18%, rgba(255, 248, 220, 0.85), transparent),
+    radial-gradient(1px 1px at 26% 35%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 74% 33%, rgba(247, 212, 122, 0.8), transparent);
+  animation: twinkleStars 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes twinkleStars {
+  0% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+.gate-sky-dawn {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #3A3D6E 0%, #E8967B 54%, #FCE6C4 100%);
+  opacity: 0;
+  transition: opacity 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+  z-index: 0;
+}
+.gate-sky-day {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #A8C6E8 0%, #E8967B 48%, #FCE6C4 100%);
+  opacity: 0;
+  transition: opacity 2.0s cubic-bezier(0.4, 0, 0.2, 1) 1.8s;
+  z-index: 0;
+}
+.palace-gate.diyas-lit .gate-sky-night { opacity: 0; }
+.palace-gate.diyas-lit .gate-sky-dawn { opacity: 1; }
+.palace-gate.diyas-lit .gate-sky-day { opacity: 1; }
+
+.gate-palace-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  z-index: 1;
+  transition: opacity 2.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s;
+}
+.gate-day-img { opacity: 0; }
+.palace-gate.diyas-lit .gate-night-img { opacity: 0; }
+.palace-gate.diyas-lit .gate-day-img { opacity: 1; }
+
+.gate-arch-names { position: relative; z-index: 3; text-align: center; margin-top: 74px; }
+.gate-script-names {
+  font-family: 'Noto Serif Devanagari', 'Rozha One', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #F7D47A;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.45;
+  text-shadow: 0 2px 18px rgba(247, 212, 122, 0.55);
+  transition: color 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.2s, text-shadow 2.2s ease 1.2s;
+}
+.gate-amp { font-size: 1.2rem; }
+.palace-gate.diyas-lit .gate-script-names { color: var(--maroon); text-shadow: 0 2px 14px rgba(255, 255, 255, 0.7); }
+.gate-date-reveal {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(253, 248, 240, 0.86);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(196, 154, 69, 0.45);
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #6B1228;
+  opacity: 0;
+  margin-top: 10px;
+  transition: opacity 1.2s ease 2.4s;
+}
+.palace-gate.diyas-lit .gate-date-reveal { opacity: 1; }
+
+/* 7 Pond Diyas */
+.pond-diyas { position: absolute; bottom: 24%; left: 50%; transform: translateX(-50%); width: 240px; height: 60px; z-index: 3; pointer-events: none; }
+.diya-bowl { position: absolute; width: 14px; height: 7px; border-radius: 0 0 8px 8px; background: #D96B27; }
+.diya-bowl.lit::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 4px;
+  width: 6px;
+  height: 9px;
+  border-radius: 50% 50% 2px 2px;
+  background: radial-gradient(circle, #FFF9C4 0%, #FFB300 70%, transparent 100%);
+  box-shadow: 0 0 12px 4px rgba(255, 193, 7, 0.8);
+  animation: diyaIgnite 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes diyaIgnite {
+  0% { opacity: 0; transform: scale(0.3) translateY(3px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.diya-bowl:nth-child(1) { left: 113px; top: 8px; }
+.diya-bowl:nth-child(2) { left: 42px; top: 20px; }
+.diya-bowl:nth-child(3) { left: 72px; top: 14px; }
+.diya-bowl:nth-child(4) { left: 152px; top: 14px; }
+.diya-bowl:nth-child(5) { left: 184px; top: 20px; }
+.diya-bowl:nth-child(6) { left: 56px; top: 38px; }
+.diya-bowl:nth-child(7) { left: 170px; top: 38px; }
+.gate-tap-btn {
+  position: relative;
+  z-index: 4;
+  margin-bottom: 24px;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.palace-gate.diyas-lit .gate-tap-btn {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+/* Sandstone Interior (Open, Airy #FBF4E6 Parchment) */
+.palace-main { background: var(--sandstone); padding: 0 28px 110px; }
+.palace-main .sky-section { padding: 52px 16px; }
+.palace-day-hero { position: relative; min-height: 100vh; margin: 0 -28px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; overflow: hidden; }
+.palace-hero-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #A8C6E8 0%, #FCEAD2 100%); }
+.palace-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+.palace-hero-text { position: relative; z-index: 2; text-align: center; margin-top: 74px; }
+.palace-hero-names { font-family: 'Noto Serif Devanagari', 'Rozha One', serif; font-size: 1.5rem; font-weight: 600; color: var(--maroon); display: flex; flex-direction: column; line-height: 1.45; }
+.palace-hero-names .amp { font-size: 1.2rem; }
+.palace-hero-date {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(253, 248, 240, 0.86);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(196, 154, 69, 0.45);
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #6B1228;
+  margin-top: 8px;
+}
+.teal-eyebrow { font-family: 'Montserrat', sans-serif; font-size: 0.66rem; font-weight: 600; letter-spacing: 2.4px; color: var(--teal); margin-bottom: 6px; }
+
+/* Scroll-Triggered Peacock Entry Flanking Ganesha/Mandap Shrine */
+.shrine-peacock-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 0 auto 18px;
+  max-width: 300px;
+}
+.mandap-niche-img { width: 155px; height: auto; margin: 0; display: block; position: relative; z-index: 2; }
+.entry-peacock {
+  width: 68px;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  position: relative;
+  z-index: 1;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+.entry-peacock-left { transform: translateX(-28px) scale(0.92); margin-right: -14px; }
+.entry-peacock-right { transform: translateX(28px) scale(0.92); margin-left: -14px; }
+.family-section.is-visible .entry-peacock-left { opacity: 1; transform: translateX(0) scale(1); }
+.family-section.is-visible .entry-peacock-right { opacity: 1; transform: translateX(0) scale(1); }
+
+.ornate-circle-divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px auto; max-width: 180px; color: var(--gold); font-size: 0.85rem; }
+.ornate-circle-divider span { flex: 1; height: 1px; background: var(--gold); }
+
+/* Spin to Reveal Date Medallion */
+.medallion-stage { position: relative; width: 196px; height: 196px; margin: 14px auto; }
+.spin-medallion-wheel {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+.spin-medallion-wheel.is-spinning { transform: rotate(720deg) scale(1.06); }
+.spin-medallion-wheel.is-hidden { opacity: 0; pointer-events: none; }
+.mandala-svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 10px 22px rgba(107, 18, 40, 0.16)); }
+
+.spin-date-badge {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid var(--gold);
+  box-shadow: inset 0 0 0 5px #FFFFFF, inset 0 0 0 6.5px var(--gold), 0 12px 26px rgba(107, 18, 40, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.7);
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.spin-date-badge.is-revealed { opacity: 1; transform: scale(1); pointer-events: auto; }
+
+/* Jharokha Countdown Tiles */
+.jharokha-grid { max-width: 330px; }
+.jharokha-tile { padding: 16px 6px 12px; border-radius: 40px 40px 8px 8px; background: rgba(255, 255, 255, 0.78); border: 1.5px solid var(--gold); font-variant-numeric: tabular-nums; }
+
+/* Alternating Vertical Timeline */
+.udaipur-timeline-wrap { position: relative; padding: 12px 0; }
+.timeline-spine { position: absolute; left: 50%; top: 0; bottom: 0; width: 1.5px; background: linear-gradient(180deg, transparent, var(--gold) 8%, var(--gold) 92%, transparent); transform: translateX(-50%); }
+.udaipur-timeline-list { display: flex; flex-direction: column; gap: 28px; }
+.timeline-row { display: grid; grid-template-columns: 1fr 24px 1fr; align-items: center; gap: 8px; }
+.timeline-row.reverse .timeline-art-col { order: 3; }
+.timeline-row.reverse .timeline-spine-dot { order: 2; }
+.timeline-row.reverse .timeline-text-col { order: 1; text-align: right; }
+.timeline-art-img { width: 100%; max-width: 112px; height: auto; margin: 0 auto; display: block; }
+.timeline-spine-dot { color: var(--gold); font-size: 0.9rem; background: var(--sandstone); text-align: center; z-index: 2; }
+.timeline-text-col { text-align: left; }
+.timeline-script-title { font-family: 'Great Vibes', cursive; font-size: 2.1rem; font-weight: 400; color: var(--maroon); line-height: 1.05; }
+.timeline-date { font-family: 'Montserrat', sans-serif; font-size: 0.6rem; font-weight: 600; color: var(--teal); letter-spacing: 1px; margin-top: 3px; }
+.timeline-time { font-style: italic; font-size: 0.94rem; color: var(--gold); font-weight: 600; }
+.timeline-venue { font-size: 0.94rem; font-weight: 700; color: var(--ink); margin-top: 2px; }
+.timeline-dress { font-style: italic; font-size: 0.84rem; color: var(--ink-soft); margin-bottom: 6px; }
+.timeline-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.timeline-row.reverse .timeline-links { justify-content: flex-end; }
+.timeline-link { background: none; border: none; padding: 0; font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 600; color: var(--maroon); text-decoration: underline; cursor: pointer; }
+
+/* Polaroid Carousel (Gaurav & Dnyaneshwari Reference Style) */
+.polaroid-carousel-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin: 12px auto 0;
+}
+
+.gallery-nav-btn {
+  position: absolute;
+  top: 48%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid var(--gold);
+  color: var(--maroon);
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 14px rgba(107, 18, 40, 0.22);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.gallery-nav-btn:hover,
+.gallery-nav-btn:active {
+  background: var(--maroon);
+  color: #FFF;
+  border-color: var(--maroon);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 18px rgba(107, 18, 40, 0.35);
+}
+
+.gallery-nav-btn.prev-btn { left: -14px; }
+.gallery-nav-btn.next-btn { right: -14px; }
+
+#polaroid-carousel,
+.polaroid-carousel {
+  overflow: hidden;
+  width: 100%;
+  border-radius: 8px;
+  cursor: grab;
+}
+
+#polaroid-carousel:active { cursor: grabbing; }
+
+#polaroid-track,
+.polaroid-track {
+  display: flex;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  width: 100%;
+}
+
+.polaroid-item {
+  min-width: 100%;
+  width: 100%;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  padding: 10px 4px 18px 4px;
+}
+
+.polaroid-frame {
+  background: #FFFFFF;
+  padding: 12px 12px 28px 12px;
+  border-radius: 4px;
+  box-shadow: 0 12px 28px rgba(107, 18, 40, 0.16), 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+  position: relative;
+  text-align: center;
+}
+
+.polaroid-frame.tilt-left { transform: rotate(-1.8deg); }
+.polaroid-frame.tilt-right { transform: rotate(1.8deg); }
+.polaroid-frame:hover { transform: rotate(0deg) scale(1.02); }
+
+.polaroid-photo-box {
+  width: 250px;
+  height: 270px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #FAF7F2;
+  border: 1px solid rgba(196, 154, 69, 0.2);
+}
+
+.polaroid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.polaroid-frame:hover .polaroid-img { transform: scale(1.04); }
+
+#gallery-dots,
+.gallery-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.gallery-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+  transition: all 0.25s ease;
+  touch-action: manipulation;
+}
+
+.gallery-dot.active {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  transform: scale(1.2);
+  box-shadow: 0 0 6px rgba(107, 18, 40, 0.35);
+}
+
+/* Palace Panorama Footer */
+.palace-footer { padding: 36px 16px 0; text-align: center; }
+.palace-footer .footer-credit { margin-bottom: 24px; }
+.palace-footer-art { position: relative; margin: 28px -28px 0; height: 360px; overflow: hidden; }
+.palace-footer-art::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 56px; background: linear-gradient(180deg, var(--sandstone) 0%, transparent 100%); z-index: 2; }
+.palace-footer-img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
